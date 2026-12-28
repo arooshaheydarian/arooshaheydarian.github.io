@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aroosha Heydarian | UGC Creator</title>
+<meta name="claude:search" content="Portfolio website of Aroosha Heydarian, UGC creator, social media content specialist and digital marketing strategist. Visitors scroll a full-screen feed of her vertical videos, see services and send a collaboration inquiry. Pink and lipstick-red poster design with a video-editing timeline as navigation.">
+<meta name="description" content="Aroosha Heydarian is a UGC creator, social media content specialist and digital marketing strategist. Watch her beauty, lifestyle, technology and product videos.">
+<meta property="og:title" content="Aroosha Heydarian | UGC Creator">
+<meta property="og:description" content="Short videos for brands, made by a creator who is also a marketer.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#F6B8B2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F6B8B2'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-weight='700' font-size='23' fill='%23B4102A' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="gloock.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="portrait.webp" as="image" fetchpriority="high">
+<link rel="preload" href="opening.webp" as="image">
+
+<script>
+/* =====================================================================
+   EDIT HERE: contact details and videos.
+
+   To add a video, copy one { ... }, block into the right category.
+     title     name shown beside the video
+     text      one or two sentences about it
+     length    e.g. "0:30"
+     color     background color of its screen
+     ink       "light" or "dark" text on that color
+     video     file name in this folder, or a YouTube, Vimeo,
+               Instagram Reel or TikTok link
+     poster    cover image (vertical, 1080 x 1920)
+     preview   optional short silent clip that plays on the cover
+     stills    optional, two extra images
+     cover     optional words set on the cover image:
+               lines, place ("top" or "bottom"), color ("light" or "dark"), size
+   A category with no videos stays hidden until you add one.
+   ===================================================================== */
+const SITE = {
+  email: "Aroosha.heidarean1@gmail.com",
+  instagram: "",                          // username only, without @; empty = hidden
+  tiktok: ["bizhack1", "cryptolady.ir"],  // usernames only, without @
+
+  portfolio: {
+    "Beauty & Skincare": [
+      {
+        title: "Anua glow duo",
+        text: "A two-step skincare routine to camera: a rice ceramide serum, then a hyaluronic cream. Unboxing, texture and application, with captions for silent viewing.",
+        length: "0:53",
+        color: "#E3A72B", ink: "dark",
+        video: "anua-glow-duo.mp4", poster: "cover-anua.webp", preview: "anua-glow-duo-preview.mp4",
+        stills: ["anua-1.webp", "anua-2.webp"],
+        cover: { lines: ["Glow, in", "two steps"], place: "bottom", color: "light", size: 17 },
+      },
+    ],
+
+    "Fashion & Lifestyle": [
+      {
+        title: "Try again",
+        text: "A motivational short told through one long night: the laptop, the mirror, the notebook, the lamp by the bed. Each line of text lands on its own scene.",
+        length: "0:13",
+        color: "#24314F", ink: "light",
+        video: "try-again.mp4", poster: "cover-try-again.webp", preview: "try-again-preview.mp4",
+        stills: ["try-1.webp", "try-2.webp"],
+        cover: { lines: ["Try", "again"], place: "top", color: "light", size: 27 },
+      },
+      {
+        title: "One day, by the hour",
+        text: "A time-stamped day from 6:00 to 22:00. The clock sets the rhythm, so a run, a delivery, a coffee and a dinner read as one story.",
+        length: "0:13",
+        color: "#C8CDD1", ink: "dark",
+        video: "day-by-the-hour.mp4", poster: "cover-day.webp", preview: "day-by-the-hour-preview.mp4",
+        stills: ["day-2.webp", "day-1.webp"],
+        cover: { lines: ["One day, by the hour"], place: "top", color: "dark", size: 9.2 },
+      },
+      {
+        title: "Bracelet or watch?",
+        text: "One gold-tone watch, one playful question. It opens on the wrist, moves in on the stones and the clasp, and ends by asking viewers to choose.",
+        length: "0:20",
+        color: "#1D4A34", ink: "light",
+        video: "bracelet-or-watch.mp4", poster: "cover-watch.webp", preview: "bracelet-or-watch-preview.mp4",
+        stills: ["watch-2.webp", "watch-1.webp"],
+        cover: { lines: ["Bracelet", "or watch?"], place: "top", color: "light", size: 16 },
+      },
+    ],
+
+    "Travel & Hotels": [],
+
+    "Technology & Apps": [
+      {
+        title: "Ledger Nano Gen5",
+        text: "A product video for a hardware wallet: a hook to camera, three reasons on screen, the device in use and one clear call to action.",
+        length: "0:30",
+        color: "#6A1431", ink: "light",
+        video: "ledger-review.mp4", poster: "cover-ledger.webp", preview: "ledger-review-preview.mp4",
+        stills: ["ledger-1.webp", "ledger-2.webp"],
+        cover: { lines: ["Why I switched"], place: "top", color: "light", size: 13 },
+      },
+      {
+        title: "A run with robots",
+        text: "A seaside running club, joined by a humanoid robot and two robot dogs. Filmed from inside the group, at running pace.",
+        length: "0:18",
+        color: "#EE8360", ink: "dark",
+        video: "robot-run.mp4", poster: "cover-robots.webp", preview: "robot-run-preview.mp4",
+        stills: ["robots-1.webp", "robots-2.webp"],
+        cover: { lines: ["A run", "with", "robots"], place: "bottom", color: "light", size: 14.5 },
+      },
+    ],
+
+    "Product Demonstrations": [
+      {
+        title: "New phone, new chapter",
+        text: "An unboxing of an iPhone, its case and AirPods Pro, filmed close at one table so that every seal, lid and surface gets its moment.",
+        length: "1:06",
+        color: "#4B2D1E", ink: "light",
+        video: "iphone-unboxing.mp4", poster: "cover-unboxing.webp", preview: "iphone-unboxing-preview.mp4",
+        stills: ["unbox-1.webp", "unbox-2.webp"],
+        cover: { lines: ["New phone,", "new chapter"], place: "bottom", color: "light", size: 15 },
+      },
+      {
+        title: "A ring in bloom",
+        text: "A flower-shaped ring in hard light, on the hand and among green leaves. No text and no talking points: the stones carry the film.",
+        length: "0:20",
+        color: "#BF1650", ink: "light",
+        video: "ring-in-bloom.mp4", poster: "cover-ring.webp", preview: "ring-in-bloom-preview.mp4",
+        stills: ["ring-1.webp", "ring-2.webp"],
+        cover: { lines: ["In full bloom"], place: "top", color: "dark", size: 14 },
+      },
+    ],
+  },
+};
+/* ======================= END OF EDITABLE PART ======================= */
+(() => {
+  const root = document.documentElement; root.classList.add("js");
+  let seen = false; try { seen = sessionStorage.getItem("opened"); } catch {}
+  if (!seen && !location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    root.classList.add("opening"); setTimeout(() => root.classList.remove("opening", "run"), 8000);
+  }
+})();
+</script>
+
+<style>
+@font-face{font-family:Gloock;src:url(gloock.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{
+  color-scheme:light;
+  --pink:#F6B8B2; --red:#B4102A; --wine:#2B0610; --pale:#FFF5F3; --soft:#74434B; --rule:#EFC9C5;
+  --serif:Gloock,Didot,Georgia,serif; --sans:"Instrument Sans","Helvetica Neue",Arial,sans-serif;
+  --pad:clamp(1.25rem,4vw,4.5rem); --gap:clamp(5rem,10vw,9.5rem); --dock:4.75rem;
+  --ease:cubic-bezier(.2,.75,.1,1); --cut:cubic-bezier(.8,0,.15,1);
+}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--pale);color:var(--wine);font:400 1.0625rem/1.55 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,dl,dd,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(2.9rem,7.4vw,7.5rem);line-height:.94;letter-spacing:-.03em}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0;text-align:left}
+img,video,iframe{display:block;max-width:100%}
+img{height:auto}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:1rem;top:-6rem;z-index:60;background:var(--wine);color:var(--pale);padding:.75rem 1.25rem}
+.skip:focus{top:1rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:3.5rem;padding:.8rem 1.9rem;background:var(--red);color:#fff;font-weight:600;text-decoration:none;border-radius:100px;transition:background .25s,color .25s}
+.btn.alt{background:var(--wine)}
+@media (hover:hover){.btn:hover{background:var(--wine);color:var(--pink)}.btn.alt:hover{background:var(--red);color:#fff}}
+
+/* ---------- Poster ---------- */
+.hero{position:relative;height:100svh;min-height:38rem;overflow:hidden;background:var(--pink);color:var(--red)}
+.hero h1{font-size:min(16.4vw,27svh);line-height:.8;letter-spacing:-.045em}
+.hero h1 span{position:absolute;left:calc(var(--pad) - .04em);white-space:nowrap;padding:.12em .06em .32em;overflow:hidden}
+.hero h1 b{display:inline-block;font-weight:400}
+.first{top:3.5rem;z-index:1}
+.last{bottom:calc(var(--dock) - .14em);z-index:3;color:#fff}
+.her{position:absolute;z-index:2;right:0;bottom:0;height:calc(100svh - 2.5rem);min-height:35.5rem;aspect-ratio:1290/1290;overflow:hidden}
+.her img{position:absolute;top:0;right:0;width:100%;max-width:none}
+.say{position:absolute;z-index:4;left:var(--pad);top:calc(3.5rem + min(16.4vw,27svh)*1.06);width:min(25rem,30vw);color:var(--wine)}
+.say p{font-size:1.125rem}
+.role{font-weight:600;margin-bottom:.7rem}
+.role span{display:block}
+.say .btn{margin-top:1.4rem}
+.corner{position:absolute;z-index:5;top:0;left:0;right:0;display:flex;justify-content:flex-end;padding:1rem var(--pad)}
+.corner a{color:var(--wine);font-weight:600;min-height:2.75rem;display:inline-flex;align-items:center;text-underline-offset:.3em;text-decoration-thickness:1px}
+
+/* ---------- Opening: a vertical frame cuts through the videos, then opens into the poster ---------- */
+.reelbox,.slate,.skipit{display:none}
+.opening{overflow:hidden;background:var(--wine)}
+.opening body{background:var(--wine)}
+.opening main>:not(.hero),.opening .foot,.opening .dock{visibility:hidden}
+.opening .hero{--w:min(56vw,38svh);--x:calc(50vw - var(--w)/2);--y:calc(50svh - var(--w)*8/9);clip-path:inset(50svh var(--x))}
+.opening .reelbox{display:block;position:absolute;z-index:20;left:var(--x);top:var(--y);width:var(--w);height:calc(var(--w)*16/9);background:url(opening.webp) 0 0/800% 100% no-repeat}
+.opening .slate{display:flex;justify-content:space-between;align-items:center;position:fixed;inset:0;z-index:40;pointer-events:none;color:var(--pink);font:400 min(5.4vw,3.6rem)/1 var(--serif);letter-spacing:-.02em}
+.slate span{width:calc(50vw - min(56vw,38svh)/2);text-align:center;opacity:0}
+.opening .skipit{display:block;position:fixed;z-index:41;right:1.25rem;bottom:1.25rem;color:var(--pink);min-height:2.75rem;padding:0 .75rem;text-decoration:underline;text-underline-offset:.3em}
+.run .hero{animation:window .5s var(--ease) both,expand 1.05s 2.15s var(--cut) forwards}
+.run .reelbox{animation:cuts 1.75s .4s steps(1) both,gone .01s 2.13s forwards}
+.run .slate span{animation:slate 1.75s .35s var(--ease) both}
+.run .slate span+span{--d:1}
+.run .her img{animation:settle 1.7s 2.15s var(--ease) both}
+.run .hero h1 b{animation:rise 1s calc(2.65s + var(--i)*45ms) var(--ease) both}
+.run .say,.run .corner{animation:fade .8s 3.2s both}
+.run .skipit{animation:fade .3s reverse 2s both}
+@keyframes window{from{clip-path:inset(50svh var(--x))}to{clip-path:inset(var(--y) var(--x))}}
+@keyframes expand{from{clip-path:inset(var(--y) var(--x))}to{clip-path:inset(0 0)}}
+@keyframes cuts{0%{background-position:0 0}22%{background-position:14.2857% 0}40%{background-position:28.5714% 0}54%{background-position:42.8571% 0}65%{background-position:57.1428% 0}75%{background-position:71.4285% 0}84%{background-position:85.7142% 0}92%,100%{background-position:100% 0}}
+@keyframes gone{to{visibility:hidden}}
+@keyframes slate{0%{opacity:0;transform:translateY(.5em)}22%,82%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes settle{from{transform:scale(1.22) translateY(7%)}}
+@keyframes rise{from{transform:translateY(115%)}}
+@keyframes fade{from{opacity:0}}
+
+/* ---------- Timeline navigation ---------- */
+.dock{position:fixed;z-index:30;left:50%;bottom:max(.75rem,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(46rem,100vw - 1.5rem);height:3.25rem;display:flex;gap:3px;padding:4px;background:var(--wine);border-radius:14px;box-shadow:0 0 0 1px rgba(255,255,255,.16)}
+.dock a{position:relative;flex:1;display:grid;place-items:center;overflow:hidden;border-radius:4px;background:#4A1522;color:#FFDAD6;font-weight:500;font-size:.95rem;text-decoration:none;white-space:nowrap}
+.dock a:first-child{border-radius:10px 4px 4px 10px}.dock a:last-child{border-radius:4px 10px 10px 4px}
+.dock i{position:absolute;inset:0;background:var(--red);transform-origin:0 0;transform:scaleX(var(--p,0))}
+.dock i::after{content:"";position:absolute;right:0;top:0;bottom:0;width:2px;background:#fff;opacity:0}
+.dock .on i::after{opacity:1}
+.dock span{position:relative}
+.dock a[aria-current]{color:#fff}
+@media (hover:hover){.dock a:hover{color:#fff;background:#6B2032}}
+
+/* ---------- About ---------- */
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--pale)}
+.about .pic{position:sticky;top:0;align-self:start;height:100svh;min-height:36rem;overflow:hidden}
+.about .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.about .copy{padding:var(--gap) var(--pad) var(--gap) clamp(2rem,5vw,6rem)}
+.about h2{color:var(--red);font-size:clamp(2.9rem,6vw,6.25rem)}
+.about .text{display:grid;gap:1rem;font-size:1.1875rem;max-width:36rem;margin-top:2rem}
+.fields{margin-top:clamp(2.25rem,4vw,3.5rem)}
+.fields div{padding:1rem 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:.2rem 1.5rem;align-items:baseline}
+.fields dt{font:400 1.5rem/1.15 var(--serif);color:var(--red)}
+.fields dd{color:var(--soft)}
+
+/* ---------- Work: index, then a full-screen feed ---------- */
+.work-top{background:var(--red);color:#fff;padding:var(--gap) var(--pad) calc(var(--gap)*.8)}
+.work-top>p{max-width:34rem;margin-top:1.4rem;font-size:1.1875rem;color:#FFE1DE}
+.index{margin-top:clamp(2.25rem,5vw,4.5rem);border-top:1px solid rgba(255,255,255,.35)}
+.index button{width:100%;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr) 3.5rem;gap:1.5rem;align-items:center;padding:clamp(.7rem,1.1vw,1rem) 0;border-bottom:1px solid rgba(255,255,255,.35);transition:padding .35s var(--ease),background .25s,color .25s}
+.index b{font:400 clamp(1.6rem,3.4vw,3.25rem)/1.05 var(--serif);letter-spacing:-.02em}
+.index span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+@media (hover:hover){.index button:hover{background:var(--pink);color:var(--red);padding-inline:1.25rem}}
+.also{margin-top:1.5rem;text-decoration:underline;text-underline-offset:.35em;text-decoration-thickness:1px;min-height:2.75rem}
+.feed{position:relative}
+.film{--h:max(100svh,37rem);position:sticky;top:min(0px,calc(100svh - 37rem));height:var(--h);overflow:hidden;background:var(--c);color:var(--wine);display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,.62fr);gap:clamp(1.5rem,4vw,4.5rem);align-items:center;padding:1.75rem var(--pad) calc(var(--dock) + .5rem)}
+.film.light{color:#fff}
+.film h3{font-size:clamp(2.75rem,6vw,6.5rem);line-height:.92;letter-spacing:-.03em;margin:.8rem 0 1.4rem}
+.film .kind{font-weight:600}
+.film .txt{max-width:27rem;font-size:1.0625rem}
+.film .watch{display:inline-flex;align-items:center;min-height:3.25rem;margin-top:1.6rem;padding:.6rem 1.6rem;border-radius:100px;background:currentColor;font-weight:600}
+.film .watch span{color:var(--c)}
+.cover{position:relative;display:block;height:calc(var(--h) - var(--dock) - 2.75rem);aspect-ratio:9/16;overflow:hidden;border-radius:18px;container-type:inline-size;color:#fff}
+.cover img,.cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover video{opacity:0;transition:opacity .45s}.cover.live video{opacity:1}
+.words{position:absolute;left:6.5cqw;right:6.5cqw;font-family:var(--serif);line-height:.92;letter-spacing:-.03em;transition:opacity .35s}
+.words b{display:block;font-weight:400}
+.words.top{top:7cqw}.words.bottom{bottom:7cqw}
+.words.light{color:#fff;text-shadow:0 0 .45em rgba(20,8,8,.55)}.words.dark{color:#1B0D0F}
+.cover.live .words{opacity:0}
+.play{position:absolute;right:5cqw;bottom:5cqw;width:clamp(2.9rem,15cqw,4.25rem);aspect-ratio:1;border-radius:50%;background:var(--red);display:grid;place-items:center;transition:transform .35s var(--ease)}
+.play svg{width:32%;margin-left:8%}
+.words.bottom~.play{bottom:auto;top:5cqw}
+@media (hover:hover){.cover:hover .play{transform:scale(1.12)}}
+.stills{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;gap:1rem}
+.stills img{width:78%;height:calc(50% - .5rem);object-fit:cover;border-radius:12px}
+.stills img:last-child{align-self:flex-end}
+
+/* ---------- Services ---------- */
+.services{position:relative;background:var(--pink);padding:var(--gap) var(--pad);z-index:1}
+.services h2{color:var(--red)}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) min(24vw,21rem);gap:clamp(2rem,6vw,7rem);margin-top:clamp(2rem,4vw,3.75rem)}
+.services li{border-top:1px solid rgba(180,16,42,.4)}
+.services li button{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem 2rem;align-items:center;padding:clamp(1rem,1.6vw,1.5rem) 0}
+.services .n{font:400 clamp(1.8rem,3.5vw,3.4rem)/1.02 var(--serif);letter-spacing:-.02em;transition:color .25s}
+.services .d{grid-column:1;max-width:33rem;color:#5B1E2A}
+.services .go{grid-column:2;grid-row:1/3;font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.35em}
+.services li.on .n{color:var(--red)}
+.show{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;align-self:center;background:#e9a29b}
+.show img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);transition:clip-path .6s var(--ease);z-index:1}
+.show img.was{clip-path:inset(0);z-index:0;transition:none}
+.show img.on{clip-path:inset(0);z-index:2}
+
+/* ---------- Why ---------- */
+.why{background:var(--wine);color:#fff;padding:var(--gap) var(--pad)}
+.why h2{color:var(--pink)}
+.why>p{max-width:35rem;margin-top:1.4rem;font-size:1.1875rem;color:#F3CFCB}
+.beats{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 4px;margin-top:clamp(2.5rem,5vw,4.5rem)}
+.beats li{padding-right:clamp(.5rem,1.5vw,1.75rem)}
+.beats button{position:relative;display:block;width:calc(100% + clamp(.5rem,1.5vw,1.75rem));overflow:hidden;border-radius:4px;margin-bottom:1.4rem}
+.beats li:first-child button{border-radius:18px 4px 4px 18px}.beats li:last-child button{border-radius:4px 18px 18px 4px}
+.beats img{width:100%;aspect-ratio:9/14;object-fit:cover;transition:transform .9s var(--ease)}
+@media (hover:hover){.beats button:hover img{transform:scale(1.04)}}
+.time{position:absolute;left:.75rem;bottom:.75rem;background:var(--red);color:#fff;font-weight:600;padding:.3rem .8rem;border-radius:100px;font-variant-numeric:tabular-nums}
+.beats h3{font-size:clamp(1.6rem,2.3vw,2.25rem);margin-bottom:.6rem}
+.beats p{color:#F3CFCB}
+
+/* ---------- Contact ---------- */
+.contact{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);background:var(--red);color:#fff}
+.contact .copy{padding:var(--gap) clamp(2rem,5vw,6rem) calc(var(--gap)*.8) var(--pad);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.contact .lead{max-width:33rem;margin:1.75rem 0 2rem;font-size:1.1875rem;color:#FFE1DE}
+.contact .btn{background:#fff;color:var(--red)}
+@media (hover:hover){.contact .btn:hover{background:var(--wine);color:var(--pink)}}
+.contact .pic{position:relative;min-height:46rem;overflow:hidden}
+.contact .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+.ways{width:100%;margin-top:clamp(2.5rem,5vw,4.5rem)}
+.ways div{border-top:1px solid rgba(255,255,255,.4);padding:.8rem 0;display:grid;grid-template-columns:7rem minmax(0,1fr);align-items:baseline}
+.ways dt{color:#FFE1DE}
+.ways a{font-size:clamp(1.125rem,1.7vw,1.5rem);font-weight:500;overflow-wrap:anywhere;text-decoration:none;display:inline-block;padding:.35rem 0}
+.ways dd a+a{margin-left:1.5rem}
+.ways a:hover{text-decoration:underline;text-underline-offset:.25em}
+.foot{background:var(--wine);color:#F3CFCB;display:flex;flex-wrap:wrap;gap:.25rem 2rem;justify-content:space-between;align-items:center;padding:1.5rem var(--pad) calc(var(--dock) + 1.25rem)}
+.foot a{padding:.6rem 0}
+
+/* ---------- Dialogs ---------- */
+dialog{border:0;padding:0;color:var(--wine);background:var(--pale);max-width:none;max-height:none;border-radius:18px}
+dialog::backdrop{background:rgba(43,6,16,.92)}
+dialog[open]{animation:pop .4s var(--ease)}
+@keyframes pop{from{opacity:0;transform:scale(.96)}}
+.plain{min-height:2.75rem;padding:0 .25rem;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.35em}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+#player{background:#000;color:#fff;width:min(96vw,calc((96dvh - 6.5rem)*9/16));overflow:hidden}
+#player .bar{height:3.25rem;padding:0 1rem}
+#player h2{font-size:1.25rem;line-height:1.3;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#stage{aspect-ratio:9/16;background:#000}
+#stage video,#stage iframe{width:100%;height:100%;border:0}
+#inquiry{width:min(94vw,44rem);max-height:94dvh;overflow:auto;padding:clamp(1.35rem,4vw,3rem)}
+#inquiry .bar{align-items:start;margin-bottom:1.6rem}
+#inquiry h2{font-size:clamp(2rem,4.4vw,3.25rem);color:var(--red)}
+#inquiry form{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+#inquiry label{display:grid;gap:.3rem;color:var(--soft)}
+#inquiry .full{grid-column:1/-1}
+#inquiry input,#inquiry select,#inquiry textarea{width:100%;min-height:3rem;padding:.6rem .8rem;border:1px solid #B5838A;border-radius:8px;background:#fff;color:var(--wine);font-size:1rem}
+#inquiry textarea{min-height:8rem;resize:vertical}
+.acts{display:flex;flex-wrap:wrap;gap:.75rem}
+#status{min-height:1.6em;color:var(--red)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- Tablet ---------- */
+@media (max-width:1000px){
+  .say{width:min(22rem,38vw)}
+  .about,.contact{grid-template-columns:minmax(0,1fr)}
+  .about .pic{position:relative;height:auto;min-height:0;aspect-ratio:1/1}
+  .about .copy{padding:4rem var(--pad) 5rem}
+  .contact .pic{order:-1;min-height:0;aspect-ratio:1/1}
+  .contact .copy{padding:4rem var(--pad)}
+}
+/* Portrait screens and phones: poster stacks, feed becomes one column */
+@media (max-width:760px),(max-aspect-ratio:1/1){
+  .hero h1{font-size:min(19.6vw,17svh)}
+  .hero h1 span{left:calc(var(--pad)*.6)}
+  .first{top:3rem}
+  .last{bottom:calc(var(--dock) + 10.4rem - .12em)}
+  .her{height:auto;min-height:0;width:max(116vw,66svh);right:50%;transform:translateX(53%);bottom:0;top:calc(3rem + min(19.6vw,17svh)*.62);aspect-ratio:auto}
+  .hero::after{content:"";position:absolute;z-index:2;inset:auto 0 0;height:21rem;background:linear-gradient(transparent,var(--wine) 62%)}
+  .say{top:auto;bottom:calc(var(--dock) + .6rem);width:auto;right:var(--pad);color:#fff}
+  .say p.intro{display:none}
+  .role{margin:0;font-weight:500;line-height:1.4}
+  .say .btn{margin-top:.9rem;width:100%}
+  .film{--h:max(100svh,35rem);top:min(0px,calc(100svh - 35rem));display:flex;flex-direction:column;align-items:stretch;gap:.9rem;padding:1.25rem var(--pad) calc(var(--dock) + .75rem)}
+  .film .info{display:contents}
+  .film h3{font-size:clamp(2.2rem,10.6vw,4.75rem);margin:-.5rem 0 0}
+  .film .mid{flex:1;min-height:0;display:flex;gap:.6rem;order:2}
+  .film .cover{height:100%;flex:1;aspect-ratio:auto}
+  .film .stills{flex:0 0 26%;gap:.6rem;justify-content:stretch}
+  .stills img{width:100%;height:auto;flex:1;min-height:0}
+  .film .txt{order:3;max-width:36rem;font-size:1rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+  .film .watch{order:4;margin:0;justify-content:center;min-height:3rem}
+}
+@media (max-width:760px){
+  .dock{width:calc(100vw - 1rem);height:3.4rem}
+  .dock a{font-size:.8125rem}
+  .fields div{grid-template-columns:minmax(0,1fr)}
+  .index button{grid-template-columns:minmax(0,1fr) auto;gap:.1rem 1rem;padding:.8rem 0}
+  .index b{grid-column:1/-1}
+  .sgrid{grid-template-columns:minmax(0,1fr)}
+  .show{display:none}
+  .services .go{grid-row:3;grid-column:1;padding-top:.3rem}
+  .beats{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--pad)*-1);padding-inline:var(--pad);scroll-padding-inline:var(--pad);scrollbar-width:none}
+  .beats::-webkit-scrollbar{display:none}
+  .beats li{flex:0 0 70vw;scroll-snap-align:start}
+  .contact .pic{aspect-ratio:4/5}
+  .contact .btn{width:100%}
+  .ways div{grid-template-columns:4.25rem minmax(0,1fr)}
+  .ways a{font-size:min(1.125rem,4.5vw)}
+  #inquiry form{grid-template-columns:minmax(0,1fr)}
+  .acts .btn{width:100%}
+}
+@media (max-aspect-ratio:1/1){
+  .hero{min-height:34rem}
+  .opening .slate{flex-direction:column;font-size:min(13vw,5rem);justify-content:space-between;padding-block:calc((100svh - min(56vw,38svh)*16/9)/2 - 1.35em)}
+  .slate span{width:auto}
+}
+@media (min-aspect-ratio:1/1) and (max-height:760px){.say p.intro{display:none}.say .btn{margin-top:.5rem;min-height:2.9rem}}
+@media (max-aspect-ratio:1/1) and (max-height:640px){.her{width:86vw}}
+@media (min-width:761px) and (min-aspect-ratio:1/1){.film .mid{display:contents}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="slate" aria-hidden="true"><span>Aroosha</span><span>Heydarian</span></div>
+<button class="skipit" type="button">Skip intro</button>
+
+<main id="main">
+  <section class="hero" id="home" aria-labelledby="name">
+    <div class="corner"><a href="#contact">Start a collaboration</a></div>
+    <h1 id="name" aria-label="Aroosha Heydarian"><span class="first" aria-hidden="true">Aroosha</span><span class="last" aria-hidden="true">Heydarian</span></h1>
+    <div class="her"><img src="portrait.webp" width="1290" height="1560" alt="Aroosha Heydarian in a black leather jacket and roll neck, looking at the camera" fetchpriority="high"></div>
+    <div class="say">
+      <p class="role"><span>UGC Creator</span><span>Social Media Content Specialist</span><span>Digital Marketing Strategist</span></p>
+      <p class="intro">I make short videos that feel like a recommendation from a friend, planned with the care of a marketing campaign.</p>
+      <a class="btn" href="#portfolio">View Portfolio</a>
+    </div>
+    <div class="reelbox" aria-hidden="true"></div>
+  </section>
+
+  <section class="about" id="about" aria-labelledby="about-h">
+    <div class="pic"><img src="intro-1.webp" width="1290" height="1380" loading="lazy" alt="Aroosha smiling at home in a red and grey checked shirt"></div>
+    <div class="copy">
+      <h2 id="about-h">A marketer behind the camera</h2>
+      <div class="text">
+        <p>I'm Aroosha, a content creator with more than seven years in digital marketing.</p>
+        <p>Before I film anything, I want to know who is watching, what they already believe about the product, and what should happen after the last second. That thinking shapes the script, the light, the pace and the caption.</p>
+      </div>
+      <dl class="fields">
+        <div><dt>Digital marketing</dt><dd>Content planned around an audience, a goal and a next step.</dd></div>
+        <div><dt>Content strategy</dt><dd>Themes, formats and hooks that fit together over time.</dd></div>
+        <div><dt>Social media growth</dt><dd>Audience building through consistent, platform-native posts.</dd></div>
+        <div><dt>Brand development</dt><dd>A recognizable voice and look, carried across every piece.</dd></div>
+        <div><dt>Creative production</dt><dd>Concept, script, filming and editing by one person.</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section id="portfolio" aria-labelledby="port-h">
+    <div class="work-top">
+      <h2 id="port-h">Portfolio</h2>
+      <p>Vertical videos for Reels, TikTok, Shorts and paid social. Pick one, or keep scrolling and they play like a feed.</p>
+      <ul class="index" id="index"></ul>
+      <noscript><p>Please turn on JavaScript to watch the videos.</p></noscript>
+    </div>
+    <div class="feed" id="feed"></div>
+  </section>
+
+  <section class="services" id="services" aria-labelledby="serv-h">
+    <h2 id="serv-h">Services</h2>
+    <div class="sgrid">
+      <ul id="slist">
+        <li data-pic="cover-anua.webp"><button type="button" data-inquire="UGC Video Production"><span class="n">UGC Video Production</span><span class="d">Authentic creator-style videos, from concept and script to the finished file.</span><span class="go">Inquire</span></button></li>
+        <li data-pic="ring-2.webp"><button type="button" data-inquire="Product Demonstrations"><span class="n">Product Demonstrations</span><span class="d">Your product in use, with its main benefit clear in the first seconds.</span><span class="go">Inquire</span></button></li>
+        <li data-pic="unbox-1.webp"><button type="button" data-inquire="Unboxing Content"><span class="n">Unboxing Content</span><span class="d">Packaging, first touch and first reaction, filmed with attention to detail.</span><span class="go">Inquire</span></button></li>
+        <li data-pic="cover-day.webp"><button type="button" data-inquire="Short-form Video Editing"><span class="n">Short-form Video Editing</span><span class="d">Pacing, captions and sound for Reels, TikTok and Shorts, using your footage or mine.</span><span class="go">Inquire</span></button></li>
+        <li data-pic="cover-try-again.webp"><button type="button" data-inquire="Social Media Content Creation"><span class="n">Social Media Content Creation</span><span class="d">Planned sets of videos, visuals and captions that keep your channels consistent.</span><span class="go">Inquire</span></button></li>
+      </ul>
+      <div class="show" id="show" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section class="why" id="why" aria-labelledby="why-h">
+    <h2 id="why-h">Thirty seconds, four skills</h2>
+    <p>Why work with me? Here is one of my videos, taken apart. Tap a moment to play it from there.</p>
+    <ol class="beats">
+        <li><button type="button" data-at="0" aria-label="Play from 0:00"><img src="beat-1.webp" width="720" height="1280" loading="lazy" alt="Aroosha holding a Ledger wallet and pointing at it"><span class="time">0:00</span></button><h3>Creative thinking</h3><p>A face, a product and a gesture in the first second. The idea earns the next one.</p></li>
+        <li><button type="button" data-at="10" aria-label="Play from 0:10"><img src="beat-2.webp" width="720" height="1280" loading="lazy" alt="Title card reading Why I switched, with three product benefits"><span class="time">0:10</span></button><h3>Marketing knowledge</h3><p>Three reasons to believe, one at a time, readable with the sound off.</p></li>
+        <li><button type="button" data-at="16" aria-label="Play from 0:16"><img src="beat-3.webp" width="720" height="1280" loading="lazy" alt="Aroosha smiling while using the device"><span class="time">0:16</span></button><h3>Storytelling</h3><p>The product in a real hand, in a real room. Viewers see themselves using it.</p></li>
+        <li><button type="button" data-at="25" aria-label="Play from 0:25"><img src="beat-4.webp" width="720" height="1280" loading="lazy" alt="Closing card with the product name and a Get Yours Today button"><span class="time">0:25</span></button><h3>Brand communication</h3><p>The name, the promise and one next step, in a look that belongs to the brand.</p></li>
+    </ol>
+  </section>
+
+  <section class="contact" id="contact" aria-labelledby="con-h">
+    <div class="copy">
+      <h2 id="con-h">Let's make something people watch</h2>
+      <p class="lead">Tell me about your product, your audience and your timing. I'm open to collaborations with brands worldwide.</p>
+      <button class="btn" type="button" data-inquire="">Start a collaboration</button>
+      <dl class="ways">
+        <div><dt>Email</dt><dd><a id="mail" href="#contact">Email</a></dd></div>
+        <div><dt>Instagram</dt><dd id="insta"></dd></div>
+        <div><dt>TikTok</dt><dd id="tiktok"></dd></div>
+      </dl>
+    </div>
+    <div class="pic"><img src="intro-2.webp" width="1150" height="1560" loading="lazy" alt="Aroosha in a green jacket, tilting her head with a slight smile"></div>
+  </section>
+</main>
+<footer class="foot"><span>© <span id="year">2026</span> Aroosha Heydarian</span><a href="#home">Back to top</a></footer>
+
+<nav class="dock" aria-label="Main">
+  <a href="#about"><i></i><span>About</span></a><a href="#portfolio"><i></i><span>Portfolio</span></a><a href="#services"><i></i><span>Services</span></a><a href="#why"><i></i><span>Why me</span></a><a href="#contact"><i></i><span>Contact</span></a>
+</nav>
+
+<dialog id="player" aria-labelledby="player-h">
+  <div class="bar"><h2 id="player-h">Video</h2><button class="plain close" type="button">Close</button></div>
+  <div id="stage"></div>
+  <div class="bar"><button class="plain" id="prev" type="button">Previous video</button><button class="plain" id="next" type="button">Next video</button></div>
+</dialog>
+
+<dialog id="inquiry" aria-labelledby="inq-h">
+  <div class="bar"><h2 id="inq-h">Collaboration inquiry</h2><button class="plain close" type="button">Close</button></div>
+  <form id="form">
+    <label>Your name<input id="f-name" name="name" autocomplete="name" required></label>
+    <label>Brand or company<input id="f-brand" name="brand" autocomplete="organization" required></label>
+    <label class="full">Service<select id="f-service" name="service">
+      <option>Not sure yet</option><option>UGC Video Production</option><option>Product Demonstrations</option><option>Unboxing Content</option><option>Short-form Video Editing</option><option>Social Media Content Creation</option>
+    </select></label>
+    <label class="full">About the project<textarea id="f-message" name="message" placeholder="Product, audience, timing, number of videos" required></textarea></label>
+    <div class="full acts"><button class="btn" type="submit" value="mail">Open in my email app</button><button class="btn alt" type="submit" value="copy">Copy message</button></div>
+    <p class="full" id="status" role="status"></p>
+  </form>
+</dialog>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+  const pic = (src, alt = "") => { const i = el("img"); i.loading = "lazy"; i.alt = alt; i.src = src; return i; };
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const still = calm || (navigator.connection && navigator.connection.saveData);
+
+  /* Contact details */
+  $("#mail").textContent = SITE.email; $("#mail").href = "mailto:" + SITE.email;
+  const social = (id, names, base) => {
+    const dd = $(id), list = [].concat(names || []).map(n => n.replace(/^@/, "")).filter(Boolean);
+    if (!list.length) return dd.closest("div").remove();
+    dd.replaceChildren(...list.map(n => { const a = el("a", "", "@" + n); a.href = base + encodeURIComponent(n); a.target = "_blank"; a.rel = "noopener noreferrer"; return a; }));
+  };
+  social("#insta", SITE.instagram, "https://www.instagram.com/"); social("#tiktok", SITE.tiktok, "https://www.tiktok.com/@");
+  $("#year").textContent = new Date().getFullYear();
+
+  /* Opening */
+  let k = 0;
+  $$(".hero h1 span").forEach(s => { const t = s.textContent; s.textContent = ""; [...t].forEach(c => { const b = el("b", "", c); b.style.setProperty("--i", k++); s.append(b); }); });
+  if (root.classList.contains("opening")) {
+    const load = src => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = src; });
+    const end = () => { root.classList.remove("opening", "run"); removeEventListener("keydown", end); try { sessionStorage.setItem("opened", "1"); } catch {} };
+    Promise.race([Promise.all([load("opening.webp"), load("portrait.webp"), document.fonts ? document.fonts.load("40px Gloock") : 0]), new Promise(r => setTimeout(r, 3000))])
+      .then(() => { if (!root.classList.contains("opening")) return; root.classList.add("run"); setTimeout(end, 4300); });
+    $(".skipit").onclick = end; addEventListener("keydown", end);
+  }
+
+  /* Turn a normal video link into an embeddable one; null means a file in this folder */
+  const embed = url => {
+    let m;
+    if (m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:shorts\/|embed\/|watch\?(?:.*&)?v=))([\w-]{11})/)) return `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&playsinline=1&rel=0`;
+    if (m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/)) return `https://player.vimeo.com/video/${m[1]}?autoplay=1`;
+    if (m = url.match(/instagram\.com\/(?:[\w.]+\/)?(reel|reels|p)\/([\w-]+)/)) return `https://www.instagram.com/${m[1] === "p" ? "p" : "reel"}/${m[2]}/embed/`;
+    if (m = url.match(/tiktok\.com\/.*video\/(\d+)/)) return `https://www.tiktok.com/player/v1/${m[1]}?autoplay=1`;
+    return null;
+  };
+
+  /* Index and feed */
+  const all = [], empty = [], feed = $("#feed"), covers = [];
+  for (const [name, films] of Object.entries(SITE.portfolio)) {
+    if (!films.length) empty.push(name);
+    for (const f of films) {
+      const n = all.push(f) - 1;
+      const li = el("li"), row = el("button"); row.type = "button"; row.append(el("b", "", f.title), el("span", "", name), el("span", "", f.length)); row.onclick = () => goFilm(n); li.append(row); $("#index").append(li);
+
+      const art = el("article", "film " + (f.ink || "light")); art.style.setProperty("--c", f.color || "#2B0610");
+      const info = el("div", "info"), mid = el("div", "mid"), cover = el("button", "cover");
+      cover.type = "button"; cover.setAttribute("aria-label", "Play video: " + f.title); cover.onclick = () => play(n);
+      if (f.poster) cover.append(pic(f.poster));
+      if (f.cover) { const w = el("span", `words ${f.cover.place} ${f.cover.color}`); w.style.fontSize = f.cover.size + "cqw"; w.setAttribute("aria-hidden", "true"); f.cover.lines.forEach(l => w.append(el("b", "", l))); cover.append(w); }
+      const p = el("span", "play"); p.innerHTML = '<svg viewBox="0 0 14 16" aria-hidden="true"><path d="M0 0l14 8-14 8z" fill="#fff"/></svg>'; cover.append(p); covers.push(cover);
+      const watch = el("button", "watch"); watch.type = "button"; watch.append(el("span", "", "Watch with sound" + (f.length ? ", " + f.length : ""))); watch.onclick = () => play(n);
+      info.append(el("p", "kind", name), el("h3", "", f.title), el("p", "txt", f.text), watch);
+      mid.append(cover);
+      if (f.stills && f.stills.length) { const s = el("div", "stills"); f.stills.forEach(x => s.append(pic(x))); mid.append(s); }
+      art.append(info, mid); feed.append(art);
+    }
+  }
+  if (empty.length) { const b = el("button", "also", "Also filming: " + empty.join(", ")); b.type = "button"; b.dataset.inquire = "UGC Video Production"; $(".work-top").append(b); }
+  const filmH = () => feed.offsetHeight / all.length, topOf = n => n.getBoundingClientRect().top + scrollY;
+  function goFilm(i) { scrollTo({ top: topOf(feed) + i * filmH() + 1, behavior: calm ? "auto" : "smooth" }); }
+
+  /* The film on screen plays silently, one at a time */
+  let live = -1, timer;
+  function setLive(i) {
+    if (i === live) return; live = i; clearTimeout(timer);
+    covers.forEach((c, n) => { if (n !== i) { c.classList.remove("live"); const v = $("video", c); if (v) v.pause(); } });
+    if (i < 0 || still || !all[i].preview) return;
+    timer = setTimeout(() => {
+      const c = covers[i]; let v = $("video", c);
+      if (!v) { v = el("video"); v.muted = v.loop = v.playsInline = true; v.tabIndex = -1; v.src = all[i].preview; ($("img", c) || c.firstChild).after(v); v.addEventListener("playing", () => { if (live === i) c.classList.add("live"); }); }
+      v.play().then(() => { if (live === i) c.classList.add("live"); else v.pause(); }).catch(() => {});
+    }, 1100);
+  }
+
+  /* Services: the picture follows the row */
+  const rows = $$("#slist li"), show = $("#show"), shots = rows.map(r => { const i = pic(r.dataset.pic); show.append(i); return i; });
+  let was = -1;
+  const pick = n => { if (n === was) return; shots.forEach((s, i) => { s.classList.toggle("was", i === was); s.classList.toggle("on", i === n); }); rows.forEach((r, i) => r.classList.toggle("on", i === n)); was = n; };
+  rows.forEach((r, i) => { r.addEventListener("pointerenter", () => pick(i)); r.addEventListener("focusin", () => pick(i)); }); pick(0);
+
+  /* Dialogs */
+  const player = $("#player"), stage = $("#stage"), inquiry = $("#inquiry"), form = $("#form"), status = $("#status");
+  const open = d => { if (!d.open) d.showModal(); root.style.overflow = "hidden"; };
+  let now = 0;
+  function play(i, at = 0) {
+    setLive(-1); now = (i + all.length) % all.length;
+    const f = all[now], src = embed(f.video), n = el(src ? "iframe" : "video");
+    if (src) { n.allow = "autoplay; fullscreen; encrypted-media; picture-in-picture"; n.allowFullscreen = true; n.title = f.title; }
+    else { n.controls = n.autoplay = n.playsInline = true; if (f.poster && !at) n.poster = f.poster; }
+    n.src = src || f.video + (at ? "#t=" + at : ""); $("#player-h").textContent = f.title; stage.replaceChildren(n); open(player);
+  }
+  $("#prev").onclick = () => play(now - 1); $("#next").onclick = () => play(now + 1);
+  $$("[data-at]").forEach(b => b.addEventListener("click", () => play(all.findIndex(f => f.video === "ledger-review.mp4"), +b.dataset.at)));
+  for (const d of [player, inquiry]) {
+    $(".close", d).addEventListener("click", () => d.close());
+    d.addEventListener("click", e => { if (e.target !== d) return; const r = d.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close(); });
+    d.addEventListener("close", () => { root.style.overflow = ""; stage.replaceChildren(); draw(); });
+  }
+
+  /* Inquiry: writes an email in the visitor's own mail app, so no backend is needed */
+  const fields = $$("input,select,textarea", form);
+  try { const d = JSON.parse(sessionStorage.getItem("inquiry") || "{}"); fields.forEach(f => { if (d[f.id]) f.value = d[f.id]; }); } catch {}
+  form.addEventListener("input", () => { try { sessionStorage.setItem("inquiry", JSON.stringify(Object.fromEntries(fields.map(f => [f.id, f.value])))); } catch {} });
+  $$("[data-inquire]").forEach(b => b.addEventListener("click", () => { if (b.dataset.inquire) form.service.value = b.dataset.inquire; status.textContent = ""; open(inquiry); }));
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(form)), subject = `Collaboration inquiry from ${f.brand}`;
+    const body = `Name: ${f.name}\nBrand: ${f.brand}\nService: ${f.service}\n\n${f.message}`;
+    if (e.submitter && e.submitter.value === "copy") {
+      try { await navigator.clipboard.writeText(`To: ${SITE.email}\nSubject: ${subject}\n\n${body}`); status.textContent = `Copied. Paste it into an email to ${SITE.email}.`; }
+      catch { status.textContent = `Copying is blocked in this browser. Please write to ${SITE.email}.`; }
+    } else {
+      location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      status.textContent = "Your email app should open. If it doesn't, use Copy message.";
+    }
+  });
+
+  /* Timeline: each clip fills as its section is read */
+  const clips = $$(".dock a").map(a => ({ a, s: $(a.getAttribute("href")) }));
+  let queued = false;
+  function draw() {
+    queued = false;
+    const mid = innerHeight * .5, max = root.scrollHeight - innerHeight;
+    clips.forEach(({ a, s }) => {
+      const r = s.getBoundingClientRect(); let p = Math.min(1, Math.max(0, (mid - r.top) / r.height));
+      if (scrollY >= max - 2) p = 1;
+      const on = p > 0 && p < 1 || (p === 1 && s.id === "contact"); a.style.setProperty("--p", p.toFixed(4)); a.classList.toggle("on", on);
+      if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current");
+    });
+    const r = feed.getBoundingClientRect(), i = Math.floor((innerHeight * .4 - r.top) / filmH());
+    if (!player.open) setLive(i >= 0 && i < all.length && r.bottom > innerHeight * .5 ? i : -1);
+  }
+  const ask = () => { if (!queued) { queued = true; requestAnimationFrame(draw); } };
+  addEventListener("scroll", ask, { passive: true }); addEventListener("resize", ask); draw();
+})();
+</script>
+</body>
+</html>
