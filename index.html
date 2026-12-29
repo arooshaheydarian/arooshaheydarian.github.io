@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F6B8B2'/%3E%3Ctext x='16' y='24' font-family='Georgia,serif' font-weight='700' font-size='23' fill='%23B4102A' text-anchor='middle'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="gloock.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="portrait.webp" as="image" fetchpriority="high">
-<link rel="preload" href="opening.webp" as="image">
+<link rel="preload" href="opening-2.webp" as="image">
 
 <script>
 /* =====================================================================
@@ -196,7 +196,7 @@ img{height:auto}
 .opening body{background:var(--wine)}
 .opening main>:not(.hero),.opening .foot,.opening .dock{visibility:hidden}
 .opening .hero{--w:min(56vw,38svh);--x:calc(50vw - var(--w)/2);--y:calc(50svh - var(--w)*8/9);clip-path:inset(50svh var(--x))}
-.opening .reelbox{display:block;position:absolute;z-index:20;left:var(--x);top:var(--y);width:var(--w);height:calc(var(--w)*16/9);background:url(opening.webp) 0 0/800% 100% no-repeat}
+.opening .reelbox{display:block;position:absolute;z-index:20;left:var(--x);top:var(--y);width:var(--w);height:calc(var(--w)*16/9);background:url(opening-2.webp) 0 0/800% 100% no-repeat}
 .opening .slate{display:flex;justify-content:space-between;align-items:center;position:fixed;inset:0;z-index:40;pointer-events:none;color:var(--pink);font:400 min(5.4vw,3.6rem)/1 var(--serif);letter-spacing:-.02em}
 .slate span{width:calc(50vw - min(56vw,38svh)/2);text-align:center;opacity:0}
 .opening .skipit{display:block;position:fixed;z-index:41;right:1.25rem;bottom:1.25rem;color:var(--pink);min-height:2.75rem;padding:0 .75rem;text-decoration:underline;text-underline-offset:.3em}
@@ -541,7 +541,7 @@ dialog[open]{animation:pop .4s var(--ease)}
   if (root.classList.contains("opening")) {
     const load = src => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.src = src; });
     const end = () => { root.classList.remove("opening", "run"); removeEventListener("keydown", end); try { sessionStorage.setItem("opened", "1"); } catch {} };
-    Promise.race([Promise.all([load("opening.webp"), load("portrait.webp"), document.fonts ? document.fonts.load("40px Gloock") : 0]), new Promise(r => setTimeout(r, 3000))])
+    Promise.race([Promise.all([load("opening-2.webp"), load("portrait.webp"), document.fonts ? document.fonts.load("40px Gloock") : 0]), new Promise(r => setTimeout(r, 3000))])
       .then(() => { if (!root.classList.contains("opening")) return; root.classList.add("run"); setTimeout(end, 4300); });
     $(".skipit").onclick = end; addEventListener("keydown", end);
   }
